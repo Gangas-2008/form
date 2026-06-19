@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html ng-app="myapp">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="js/app.js"></script>
+</head>
+<body ng-controller="maincontroller">
+    <h1>angularjs directives demo</h1>
+    <h2>ng-model demo</h2>
+    <input type="text" ng-model="studentname" placeholder="enter your name">
+    
+    <p>Hello, {{studentname}}!</p>
+
+    <h2>click demo</h2>
+    <button ng-click="count=count + 1">click me</button>
+    <p>you have clicked the button {{count}} times</p>
+
+   
+    <p ng-hide="isloggedin" class="ng-hide">please log in to see the content</p>
+    <h2>this is a ng-repeat example</h2>
+    <ul>
+        <li ng-repeat="student in students" class="ng-binding ng-scope">{{student}}</li>
+        
+    </ul>
+    
+        <collegeinfo> </collegeinfo>
+        
+        <h1>currency filter</h1>
+        <p>{{fee | currency}}</p>
+        <h1>date filter</h1>
+        <p>{{today | date:'dd/MM/yyyy'}}</p>
+
+        <h1>search filter</h1>
+        <input type="text" ng-model="search" placeholder="search student name">
+        <ul>
+            <li ng-repeat="student in students | filter:search">{{student}}</li>
+        </ul>
+        <h1>college name: {{collegename}}</h1>
+</body>
+</html>
