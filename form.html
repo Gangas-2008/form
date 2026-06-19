@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/node_modules/angular/angular.js"></script>
+    <script src="js/app.js"></script>
+    <title>form</title>
+</head>
+<center>
+<fieldset style="width:400px">
+
+<body ng-app="myapp" ng-controller="Maincontroller">
+        <h2>Student Registration Form</h2>
+
+    <form name="studentform">
+        <label>Name:</label>
+        <input type="text" placeholder="Enter your name" ng-model="student.name">
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" placeholder="Enter your email" ng-model="student.email">
+        <br><br>
+
+        <label>age:</label>
+        <input type="number" placeholder="Enter your age" ng-model="student.age">
+        <br><br>
+
+        <label>Password: </label>
+        <input type="password" placeholder="Enter your password" ng-model="student.password">
+        <br><br>
+
+        <label>gender:</label>
+        <input type="radio" id="male" name="gender" value="male" ng-model="student.gender">
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female" ng-model="student.gender">
+        <label for="female">Female</label>
+ 
+        <br><br>
+        
+        <label>Phone:</label>
+        <input type="tel" placeholder="Enter your phone number" ng-model="student.phone">
+        <br><br>
+
+        <label>Course:</label>
+        <select ng-model="student.course">
+            <option value="cs">Computer Science</option>
+            <option value="it">Information Technology</option>
+            <option value="ec">Electronics and Communication</option>
+        </select>
+        <br><br>
+
+
+        <label>Address:</label>
+        <textarea placeholder="Enter your address" ng-model="student.address"></textarea>
+        <br><br>
+
+        <input type="submit" value="Submit">
+
+        <h2>Student Details</h2>
+
+                        <p><strong>Name:</strong> {{student.name}}</p>
+                        <p><strong>Email:</strong> {{student.email}}</p>
+                        <p><strong>Age:</strong> {{student.age}}</p>
+                        <p><strong>Password:</strong> {{student.password}}</p>
+                        <p><strong>Gender:</strong> {{student.gender}}</p>
+                        <p><strong>Phone:</strong> {{student.phone}}</p>
+                        <p><strong>Course:</strong> {{student.course}}</p>
+                        <p><strong>Address:</strong> {{student.address}}</p>
+
+    </form>
+    <h2>form states</h2>
+    <p>form valid: {{studentform.$valid}}</p>
+    <p>form invalid: {{studentform.$invalid}}</p>
+    <p>form dirty: {{studentform.$dirty}}</p>
+    <p>form pristine: {{studentform.$pristine}}</p>
+    <p>form touch: {{studentform.$touch}}</p>
+    <P>form untouched: {{studentform.$untouch}}</P>
+</fieldset>
+</center>
+</body>
+</html>
